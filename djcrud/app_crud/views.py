@@ -1,4 +1,4 @@
-from django.shortcuts import render, HttpResponse
+from django.shortcuts import redirect, render, HttpResponse
 from .models import TodoItem
 
 # Create your views here.
@@ -10,3 +10,15 @@ def home(request):
 def todos(request):
     items = TodoItem.objects.all()
     return render(request, "todos.html", {"todos":items})
+
+def add_todo(request):
+    return render(request, "add-todo.html")
+    # return HttpResponse('adding the todo goes here')
+    
+def create_todo(request):
+    if request.method == 'POST':
+        todo_title = request.POST.get('title')
+        todo_status = request.POST.get('completed')
+        if todo_title:
+            TodoItem.objects.create(title=todo_title, completed=todo_status=='on')
+            return redirect('todos')
