@@ -1,0 +1,10 @@
+# Django #
+*.log
+*.pot
+*.pyc
+__pycache__
+# db.sqlite3 using this to test.
+media
+
+# Backup files # 
+*.bak 
