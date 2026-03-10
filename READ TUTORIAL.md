@@ -1,4 +1,4 @@
-## setting up a new app in your django project
+### setting up a new app in your django project
 ```
 python manage.py startapp app_name
 ```
@@ -18,24 +18,28 @@ urlpatterns = [
 ]
 ```
 
-## running the django webserver to view your work
+### running the django webserver to view your work
 ```
 python manage.py runserver
 ```
 
-## setting up the django admin panel
+### setting up the django admin panel
 ```
 python manage.py createsuperuser
 ```
+<br/>
+<br/>
+<br/>
 
-## create your DB `model` inside your `app`'s `models.py` 
+# DB to store
+### create your DB `model` inside your `app`'s `models.py` 
 ``` python
 class TodoItem(models.Model):
     title = models.CharField(max_length=200)
     completed = models.BooleanField(default=False)
 ```
 
-## register your DB `model` inside your `app`'s `admin.py` so it can be seen by admin panel.
+### register your DB `model` inside your `app`'s `admin.py` so it can be seen by admin panel.
 ``` python
 from .models import TodoItem
 
@@ -43,13 +47,18 @@ from .models import TodoItem
 admin.site.register(TodoItem)
 ```
 
-## make migrations to update the actual SQLite DB
+### make migrations to update the actual SQLite DB
 ```
 python manage.py makemigrations
 python manage.py migrate 
 ```
 
-## create an html template to view your DB items
+<br/>
+<br/>
+<br/>
+
+# Template to display
+### create an html `template` to view your DB items
 - create it inside `your_app/templates/`
 - give it a name e.g., `your_app/templates/todos.html`
 - borrow styling from base template if you have it
@@ -69,7 +78,13 @@ python manage.py migrate
 {% endblock  %}
 ```
 
-## create a `view` inside your `app` to render the `template`
+
+<br/>
+<br/>
+<br/>
+
+# View to control
+### create a `view` inside your `app` to render the `template`
 - since we're using a `dict` in the html template above `{% for todo in todos %}`
 - we should pass a `dict` to the html template `{"todos":items}`
 
@@ -81,7 +96,7 @@ def todos(request):
     return render(request, "todos.html", {"todos":items})
 ```
 
-## then create a `url` for this `template` / `route`
+### then create a `url` for this `template` / `route`
 ``` python
 urlpatterns = [
     path('', views.home, name='home'),
@@ -89,4 +104,4 @@ urlpatterns = [
 ]
 ```
 
-## 
+### 
