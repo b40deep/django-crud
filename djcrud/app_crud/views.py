@@ -22,3 +22,21 @@ def create_todo(request):
         if todo_title:
             TodoItem.objects.create(title=todo_title, completed=todo_status=='on')
             return redirect('todos')
+
+def edit_todo(request,pk):
+    context = {'todo': TodoItem.objects.get(id=pk)}
+    print(context)
+    return render(request, "edit-todo.html", context)
+
+def update_todo(request, pk):
+    if request.method == 'POST':
+        todo_title = request.POST.get('title')
+        todo_status = request.POST.get('completed')
+        if todo_title:
+            todo = TodoItem.objects.get(id=pk)
+            todo.title=todo_title
+            todo.completed=todo_status=='on'
+            todo.save()
+            return redirect('todos')
+    # return HttpResponse('updating the todo goes here')
+    
