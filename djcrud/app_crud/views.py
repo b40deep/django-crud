@@ -1,4 +1,6 @@
+from django.http import HttpResponseRedirect
 from django.shortcuts import redirect, render, HttpResponse
+from django.urls import reverse
 from .models import TodoItem
 
 # Create your views here.
@@ -38,5 +40,12 @@ def update_todo(request, pk):
             todo.completed=todo_status=='on'
             todo.save()
             return redirect('todos')
-    # return HttpResponse('updating the todo goes here')
+    # return HttpResponse('deleting the todo goes here')
+
+def delete_todo(request, pk):
+    if request.method == 'GET':
+        todo = TodoItem.objects.get(id=pk)
+        print(f'testing___{todo}')
+        todo.delete()
+        return redirect('todos')
     

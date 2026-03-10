@@ -5,7 +5,7 @@
 <ul>
     {% for todo in todos %}
         <li>
-            {{ todo.pk}}. {{ todo.title}} : {% if todo.completed %}Completed{%else%}Not Completed{% endif %} <a href="{% url 'edit-todo' todo.pk %}"> (Edit) </a>
+            {{ todo.pk}}. {{ todo.title}} : {% if todo.completed %}Completed{%else%}Not Completed{% endif %} <a href="{% url 'edit-todo' todo.pk %}"> (Edit) </a> <a href="{% url 'delete-todo' todo.pk %}"> (Delete) </a>
         </li>
     {% endfor %}
 </ul>
